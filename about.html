@@ -51,6 +51,21 @@
   a:hover { background: var(--primary); color: var(--bg); }
   .dim { opacity: 0.48; }
 
+  /* Scrollbars, dressed to match the console rather than the browser's default.
+     Blink and WebKit take the pseudo-element rules; Firefox takes the standard
+     properties, which in Blink would otherwise override the rules above them. */
+  ::-webkit-scrollbar { width: 11px; height: 11px; }
+  ::-webkit-scrollbar-track { background: var(--panel); }
+  ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--primary) 38%, transparent);
+                              border: 1px solid color-mix(in srgb, var(--primary) 62%, transparent); }
+  ::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--primary) 72%, transparent); }
+  ::-webkit-scrollbar-corner { background: var(--panel); }
+  ::-webkit-scrollbar-button { display: none; }
+  @supports not selector(::-webkit-scrollbar) {
+    html, .rail { scrollbar-width: thin;
+      scrollbar-color: color-mix(in srgb, var(--primary) 55%, transparent) var(--panel); }
+  }
+
   /* ===== LEFT RAIL — carried from site.html so the colorway is switchable here too,
      cursor compass included for visual consistency across pages. ===== */
   .rail {
@@ -69,7 +84,7 @@
     -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
   }
   .rail > * { position: relative; }
-  .rail { overflow-y: auto; scrollbar-width: thin; }
+  .rail { overflow-y: auto; }
   .rail .brand { margin: 0; font-size: 1.35rem; font-weight: 800; text-transform: uppercase;
                  letter-spacing: 0.03em; line-height: 1.25; }
   .rail .brand a { border-bottom: none; }
@@ -97,9 +112,9 @@
          border: 1px solid color-mix(in srgb, var(--primary) 40%, transparent); }
   .tsz[aria-pressed="true"] { background: var(--primary); color: var(--bg); }
   .tsz:focus-visible { outline: 2px dashed var(--primary); outline-offset: 2px; }
-  .theme-dots { display: flex; gap: 9px; align-items: center; }
+  .theme-dots { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; row-gap: 7px; }
   .theme-dots > span { font-size: calc(12px * var(--tx)); opacity: 0.48; letter-spacing: 0.12em; }
-  .tdot { width: 19px; height: 19px; border-radius: 50% !important; padding: 0; cursor: pointer;
+  .tdot { width: 17px; height: 17px; flex: 0 0 auto; border-radius: 50% !important; padding: 0; cursor: pointer;
           border: 1px solid transparent;
           box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 25%, transparent); }
   .td-white { background: #ffffff; border-color: #999999; }
